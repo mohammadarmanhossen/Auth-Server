@@ -1,0 +1,43 @@
+
+<div class="p-6 bg-gray-50 min-h-screen">
+  <h2 class="text-2xl font-bold mb-6 text-gray-800">Tokens List</h2>
+  
+  <div class="overflow-x-auto rounded-lg shadow-md bg-white">
+    <table class="min-w-full divide-y divide-gray-200">
+      <thead class="bg-gray-800 text-white">
+        <tr>
+          <th class="px-4 py-2 text-left text-sm font-medium">ID</th>
+          <th class="px-4 py-2 text-left text-sm font-medium">User ID</th>
+          <th class="px-4 py-2 text-left text-sm font-medium">App ID</th>
+          <th class="px-4 py-2 text-left text-sm font-medium">Access Token</th>
+          <th class="px-4 py-2 text-left text-sm font-medium">Refresh Token</th>
+          <th class="px-4 py-2 text-left text-sm font-medium">Issued At</th>
+          <th class="px-4 py-2 text-left text-sm font-medium">Expires At</th>
+          <th class="px-4 py-2 text-left text-sm font-medium">Revoked</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-gray-200">
+        <tr *ngFor="let token of tokens" class="hover:bg-gray-100 transition-colors duration-150">
+          <td class="px-4 py-2 text-sm text-gray-700">{{ token.id }}</td>
+          <td class="px-4 py-2 text-sm text-gray-700">{{ token.user_id }}</td>
+          <td class="px-4 py-2 text-sm text-gray-700">{{ token.app_id }}</td>
+          <td class="px-4 py-2 text-sm text-gray-700 truncate max-w-xs">{{ token.access_token }}</td>
+          <td class="px-4 py-2 text-sm text-gray-700 truncate max-w-xs">{{ token.refresh_token }}</td>
+          <td class="px-4 py-2 text-sm text-gray-700">{{ token.issued_at | date:'short' }}</td>
+          <td class="px-4 py-2 text-sm text-gray-700">{{ token.expires_at | date:'short' }}</td>
+          <td class="px-4 py-2 text-sm font-semibold">
+            <span [ngClass]="token.revoked ? 'text-red-600' : 'text-green-600'">
+              {{ token.revoked ? 'Yes' : 'No' }}
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+
+
+
+

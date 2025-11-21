@@ -1,0 +1,40 @@
+<div class="flex-1 p-6 pt-20 text-black">
+
+  <h1 class="text-2xl font-bold mb-6">MFA Settings Table</h1>
+
+  <table class="w-full border-collapse shadow bg-white rounded-lg overflow-hidden">
+    <thead>
+      <tr class="bg-gray-200 text-left">
+        <th class=" p-2">User</th>
+        <th class=" p-2">Method</th>
+        <th class=" p-2">Secret Key</th>
+        <th class=" p-2">Backup Codes</th>
+        <th class=" p-2">Enabled</th>
+        <th class=" p-2">Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let mfa of mfaSettings" class="hover:bg-gray-50">
+        <td class=" p-2">{{ mfa.user_name }}</td>
+        <td class=" p-2">{{ mfa.method }}</td>
+        <td class=" p-2 truncate max-w-xs">{{ mfa.secret_key || '-' }}</td>
+        <td class=" p-2 truncate max-w-xs">{{ mfa.backup_codes || '-' }}</td>
+        <td class=" p-2">
+          <span [ngClass]="{
+            'bg-green-600 text-white px-2 py-1 rounded': mfa.enabled,
+            'bg-red-600 text-white px-2 py-1 rounded': !mfa.enabled
+          }">
+            {{ mfa.enabled ? 'Yes' : 'No' }}
+          </span>
+        </td>
+        <td class=" p-2">
+          <button class="bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-700 transition">
+            View
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>

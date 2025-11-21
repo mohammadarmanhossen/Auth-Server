@@ -1,0 +1,42 @@
+<div class="p-6 bg-gray-50 min-h-screen">
+  <h2 class="text-2xl font-bold mb-6 text-gray-800">Email Verification Tokens</h2>
+
+  <div class="overflow-x-auto rounded-lg shadow-md bg-white">
+    <table class="min-w-full divide-y divide-gray-200">
+      <thead class="bg-gray-800 text-white">
+        <tr>
+          <th class="px-4 py-2 text-left text-sm font-medium">ID</th>
+          <th class="px-4 py-2 text-left text-sm font-medium">User ID</th>
+          <th class="px-4 py-2 text-left text-sm font-medium">Token</th>
+          <th class="px-4 py-2 text-left text-sm font-medium">Expires At</th>
+          <th class="px-4 py-2 text-left text-sm font-medium">Verified At</th>
+          <th class="px-4 py-2 text-left text-sm font-medium">Status</th>
+          <th class="px-4 py-2 text-left text-sm font-medium">Action</th>
+        </tr>
+      </thead>
+      
+      <tbody class="divide-y divide-gray-200">
+        <tr *ngFor="let token of tokens" class="hover:bg-gray-100 transition-colors duration-150">
+          <td class="px-4 py-2 text-sm text-gray-700">{{ token.id }}</td>
+          <td class="px-4 py-2 text-sm text-gray-700">{{ token.user_id }}</td>
+          <td class="px-4 py-2 text-sm text-gray-700 truncate max-w-xs">{{ token.token }}</td>
+          <td class="px-4 py-2 text-sm text-gray-700">{{ token.expires_at }}</td>
+          <td class="px-4 py-2 text-sm text-gray-700">
+            {{ token.verified_at || 'Not Verified' }}
+          </td>
+          <td class="px-4 py-2 text-sm font-semibold"
+              [ngClass]="token.verified_at ? 'text-green-600' : 'text-red-600'">
+            {{ token.verified_at ? 'Verified' : 'Pending' }}
+          </td>
+          <td class="px-4 py-2">
+            <button *ngIf="!token.verified_at"
+                    (click)="verify(token.id)"
+                    class="px-3 py-1 bg-blue-600 text-white text-sm rounded hover:bg-blue-700 transition-colors">
+              Verify
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

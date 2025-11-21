@@ -1,0 +1,85 @@
+
+ <div class="flex justify-center items-center min-h-screen  from-gray-100 to-gray-200 p-6">
+
+
+  <div *ngIf="userProfile" class="bg-white shadow-xl rounded-3xl p-8 w-full max-w-sm mx-auto text-center transform transition-transform hover:scale-105 hover:shadow-2xl">
+  
+
+  <h2 class="text-3xl font-extrabold text-gray-800 mb-1">{{ userProfile.user_id }}</h2>
+  <p class="text-gray-500 text-sm mb-6">{{ userProfile.user_id }}@example.com</p>
+
+  <!-- User Details -->
+  <div class="text-left text-gray-700 space-y-3 px-4">
+    <p><span class="font-semibold">Address:</span> {{ userProfile.address }}</p>
+    <p><span class="font-semibold">City:</span> {{ userProfile.city }}</p>
+    <p><span class="font-semibold">Country:</span> {{ userProfile.country }}</p>
+    <p><span class="font-semibold">Postal Code:</span> {{ userProfile.postal_code }}</p>
+    <p><span class="font-semibold">Date of Birth:</span> {{ userProfile.date_of_birth | date:'longDate' }}</p>
+  </div>
+
+  <!-- Buttons -->
+  <div class="mt-6 flex flex-col gap-3 px-4">
+    <button (click)="openProfileModal()" class="w-full bg-gradient-to-r from-blue-500 to-blue-700 text-white py-2 rounded-xl hover:scale-105 hover:shadow-lg transition-all font-semibold">
+      Edit Profile
+    </button>
+    
+  </div>
+
+</div>
+
+<!-- Fallback if userProfile is missing -->
+<div *ngIf="!userProfile" class="text-center text-gray-500 text-lg mt-20">
+  User deleted or not found.
+</div>
+
+
+  <div *ngIf="!userProfile" class="text-center text-gray-500 text-lg mt-20">
+    User deleted successfully.
+  </div>
+</div>
+
+
+<div *ngIf="showProfileModal" class="fixed inset-0 bg-opacity-50 flex items-center justify-center z-50 px-4">
+  <div class="bg-white rounded-3xl shadow-2xl w-full max-w-lg p-6 relative transform transition-transform scale-100">
+
+
+    <button (click)="closeProfileModal()" class="absolute top-3 right-3 text-gray-500 hover:text-gray-700 text-2xl font-bold">&times;</button>
+
+
+    <div class="flex flex-col items-center mb-6">
+
+      <h2 class="text-2xl font-bold text-gray-800">{{ userProfile.user_id }}</h2>
+      <p class="text-gray-500">{{ userProfile.user_id }}@example.com</p>
+    </div>
+
+
+    <form [formGroup]="profileForm" class=" text-gray-700">
+      <div class="flex flex-col">
+        <label class="font-semibold mb-1">Address</label>
+        <input formControlName="address" class="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none"/>
+      </div>
+      <div class="flex flex-col">
+        <label class="font-semibold mb-1">City</label>
+        <input formControlName="city" class="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none"/>
+      </div>
+      <div class="flex flex-col">
+        <label class="font-semibold mb-1">Country</label>
+        <input formControlName="country" class="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none"/>
+      </div>
+      <div class="flex flex-col">
+        <label class="font-semibold mb-1">Postal Code</label>
+        <input formControlName="postal_code" class="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none"/>
+      </div>
+      <div class="flex flex-col">
+        <label class="font-semibold mb-1">Date of Birth</label>
+        <input type="date" formControlName="date_of_birth" class="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none"/>
+      </div>
+
+
+      <div class="flex gap-3 mt-4">
+        <button type="button" (click)="saveProfile()" class="flex-1 bg-green-600 text-white py-1 rounded-xl hover:bg-green-700 transition font-semibold shadow-md">Save</button>
+        <button type="button" (click)="closeProfileModal()" class="flex-1 bg-gray-600 text-white py-1 rounded-xl hover:bg-gray-700 transition font-semibold shadow-md">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,47 @@
+<div class="flex-1 p-6 pt-20 text-black">
+
+  <h1 class="text-2xl font-bold mb-6">Audit Logs</h1>
+
+  <table class="w-full border-collapse shadow bg-white rounded-lg overflow-hidden">
+    <thead>
+      <tr class="bg-gray-200 text-left">
+        <th class=" p-2">ID</th>
+        <th class=" p-2">User</th>
+        <th class=" p-2">Business</th>
+        <th class=" p-2">Action</th>
+        <th class=" p-2">Description</th>
+        <th class=" p-2">Created At</th>
+         <th class=" p-2">Action</th>
+      </tr>
+    </thead>
+
+<tbody>
+  <tr *ngFor="let log of auditLogs" class="hover:bg-gray-50">
+    <td class="p-2">{{ log.id }}</td>
+    <td class="p-2">{{ log.user_name }}</td>
+    <td class="p-2">{{ log.business_name }}</td>
+    <td class="p-2">
+      <span class="bg-blue-600 text-white px-2 py-1 rounded">
+        {{ log.action }}
+      </span>
+    </td>
+    <td class="p-2">{{ log.description }}</td>
+    <td class="p-2">{{ log.created_at }}</td>
+    <td class="p-2 flex gap-2">
+      <button 
+        (click)="(log)" 
+        class="bg-yellow-500 text-white px-3 py-1 rounded hover:bg-yellow-600 transition text-xs">
+        Edit
+      </button>
+      <button 
+        (click)="(log.id)" 
+        class="bg-red-600 text-white px-3 py-1 rounded hover:bg-red-700 transition text-xs">
+        Delete
+      </button>
+    </td>
+  </tr>
+</tbody>
+
+  </table>
+
+</div>

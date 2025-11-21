@@ -1,0 +1,36 @@
+<div class="flex-1 p-6 pt-20 text-black">
+
+  <h1 class="text-2xl font-bold mb-6">MFA Login Logs</h1>
+
+  <table class="w-full border-collapse shadow bg-white rounded-lg overflow-hidden">
+    <thead>
+      <tr class="bg-gray-200 text-left">
+        <th class=" p-2">ID</th>
+        <th class=" p-2">User</th>
+        <th class=" p-2">Login Time</th>
+        <th class=" p-2">IP Address</th>
+        <th class=" p-2">Device</th>
+        <th class=" p-2">Status</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let log of mfaLogs" class="hover:bg-gray-50">
+        <td class=" p-2">{{ log.id }}</td>
+        <td class=" p-2">{{ log.user_name }}</td>
+        <td class=" p-2">{{ log.login_time }}</td>
+        <td class=" p-2">{{ log.ip_address }}</td>
+        <td class=" p-2">{{ log.device }}</td>
+        <td class=" p-2">
+          <span [ngClass]="{
+            'bg-green-600 text-white px-2 py-1 rounded': log.status === 'success',
+            'bg-red-600 text-white px-2 py-1 rounded': log.status === 'failed'
+          }">
+            {{ log.status | titlecase }}
+          </span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>

@@ -1,0 +1,56 @@
+<div class="flex justify-center items-center min-h-screen bg-gray-100 px-4">
+  <div class="bg-white shadow-xl rounded-2xl p-8 w-full max-w-md">
+
+    <div class="flex justify-center mb-6">
+      <img src="../../../../assets/images/image.png" alt="Dapplesoft" class="h-12" />
+    </div>
+
+    <h2 class="text-left text-2xl font-bold mb-6 text-gray-800">Change Password</h2>
+
+    <form [formGroup]="resetForm" (ngSubmit)="onSubmit()" class="space-y-4">
+
+      <div class="relative">
+        <input [type]="showPassword ? 'text' : 'password'" formControlName="newPassword"
+          placeholder="Enter New password"
+          class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400" />
+        <span class="absolute right-3 top-2 cursor-pointer text-gray-500" (click)="togglePassword()">
+          {{ showPassword ? '🙈' : '👁️' }}
+        </span>
+      </div>
+      <div *ngIf="resetForm.get('newPassword')?.touched && resetForm.get('newPassword')?.invalid"
+        class="text-red-500 text-sm">
+        Password is required (min 8 characters)
+      </div>
+
+
+      <div class="relative">
+        <input [type]="showConfirmPassword ? 'text' : 'password'" formControlName="confirmPassword"
+          placeholder="Confirm New password"
+          class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400" />
+        <span class="absolute right-3 top-2 cursor-pointer text-gray-500" (click)="toggleConfirmPassword()">
+          {{ showConfirmPassword ? '🙈' : '👁️' }}
+        </span>
+      </div>
+      <div *ngIf="resetForm.get('confirmPassword')?.touched && resetForm.get('confirmPassword')?.errors?.['mismatch']"
+        class="text-red-500 text-sm">
+        Passwords do not match
+      </div>
+
+
+      <div class="flex justify-between items-center text-sm">
+        <label class="flex items-center space-x-2">
+          <input type="checkbox" formControlName="rememberMe" class="accent-blue-500" />
+          <span>Remember me</span>
+        </label>
+      </div>
+
+
+      <button type="submit"
+        class="w-full bg-blue-500 hover:bg-blue-600 text-white py-2 rounded-lg font-semibold transition duration-200">
+        Save Change
+      </button>
+
+    </form>
+
+  </div>
+</div>
